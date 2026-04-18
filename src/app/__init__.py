@@ -1,0 +1,1 @@
+"""Auto TikTok monitor package."""

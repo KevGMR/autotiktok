@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TikTok Monitor Dashboard</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 24px; background: #fafafa; color: #222; }
+    h1, h2 { margin-bottom: 10px; }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 28px; background: #fff; }
+    th, td { border: 1px solid #ddd; padding: 8px; vertical-align: top; }
+    th { background: #f2f2f2; text-align: left; }
+    .small { color: #666; font-size: 0.9rem; }
+    .wrap { white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>TikTok Monitor Dashboard</h1>
+  <p class="small">Shows recent hourly runs and extracted posts (key points, comments, and description).</p>
+
+  <h2>Recent Runs</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Started</th>
+        <th>Ended</th>
+        <th>Status</th>
+        <th>Processed</th>
+        <th>Error</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for run in runs %}
+      <tr>
+        <td>{{ run.id }}</td>
+        <td>{{ run.started_at }}</td>
+        <td>{{ run.ended_at }}</td>
+        <td>{{ run.status }}</td>
+        <td>{{ run.processed }}</td>
+        <td class="wrap">{{ run.error_message or '' }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <h2>Recent Posts</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Post</th>
+        <th>Status</th>
+        <th>Product Name</th>
+        <th>Description</th>
+        <th>Key Points</th>
+        <th>Comments</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for post in posts %}
+      <tr>
+        <td>
+          <div><a href="{{ post.post_url }}" target="_blank">{{ post.post_id }}</a></div>
+          <div class="small">@{{ post.author_handle }}</div>
+        </td>
+        <td>{{ post.status or '' }}</td>
+        <td class="wrap">{{ post.product_name or '' }}</td>
+        <td class="wrap">{{ post.description }}</td>
+        <td class="wrap">{{ post.keypoints }}</td>
+        <td class="wrap">{{ post.comments }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</body>
+</html>

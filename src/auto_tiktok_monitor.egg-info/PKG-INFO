@@ -1,0 +1,72 @@
+Metadata-Version: 2.4
+Name: auto-tiktok-monitor
+Version: 0.1.0
+Summary: Hourly TikTok monitor with key points dashboard
+Requires-Python: >=3.11
+Description-Content-Type: text/markdown
+Requires-Dist: playwright>=1.52.0
+Requires-Dist: fastapi>=0.115.0
+Requires-Dist: uvicorn>=0.30.0
+Requires-Dist: apscheduler>=3.10.4
+Requires-Dist: sqlalchemy>=2.0.30
+Requires-Dist: pydantic>=2.9.0
+Requires-Dist: pydantic-settings>=2.6.0
+Requires-Dist: python-dotenv>=1.0.1
+Requires-Dist: yt-dlp>=2025.1.15
+Requires-Dist: openai-whisper>=20250625
+Requires-Dist: requests>=2.32.0
+Requires-Dist: jinja2>=3.1.4
+Provides-Extra: test
+Requires-Dist: pytest>=8.3.0; extra == "test"
+
+# Auto TikTok Monitor
+
+Monitors a specific public TikTok page every hour, detects new posts, extracts description + comments, analyzes video audio, and serves results in a dashboard.
+
+## Features
+
+- Hourly polling of one TikTok account page
+- New-post deduplication via local state DB
+- Per-post extraction: description + top comments
+- Video audio transcription with Whisper
+- Key point generation from transcript + description + comments
+- Dashboard showing recent runs and posts
+
+## Setup (Linux)
+
+```bash
+cd /home/kev/Code/auto-tiktok
+python -m venv .venv
+source .venv/bin/activate
+pip install -e .
+playwright install chromium
+cp .env.example .env
+```
+
+## Run monitor
+
+Single run:
+
+```bash
+python -m app.scheduler.hourly_job --run-once
+```
+
+Continuous hourly scheduler:
+
+```bash
+python -m app.scheduler.hourly_job
+```
+
+## Run dashboard
+
+```bash
+uvicorn app.dashboard.main:app --reload --port 8000
+```
+
+Open `http://127.0.0.1:8000`.
+
+## Notes
+
+- TikTok anti-bot protections may require retries or browser tuning.
+- Extraction selectors can change over time and may need updates.
+- Default keypoint generation is heuristic and local (no external LLM API).
